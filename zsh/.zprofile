@@ -29,15 +29,6 @@ export PKG_CONFIG_PATH="/opt/homebrew/opt/ruby/lib/pkgconfig"
 
 # ---
 
-# Wine
-
-## Add Wine to $PATH
-export MGFXC_WINE_PATH="$HOME/.winemonogame"
-
-export PATH="$PATH:$HOME/.winemonogame"
-
-# ---
-
 # pip
 
 ## Add pipx to $PATH
