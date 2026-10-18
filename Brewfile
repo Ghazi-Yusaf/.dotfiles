@@ -95,25 +95,17 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Prompt theme engine for any shell
 brew "jandedobbeleer/oh-my-posh/oh-my-posh", trusted: true
-# Android SDK component
-cask "android-platform-tools"
 # Visual Studio Code extensions
 vscode "cardinal90.multi-cursor-case-preserve"
 vscode "catppuccin.catppuccin-vsc"
 vscode "catppuccin.catppuccin-vsc-icons"
-vscode "donjayamanne.githistory"
 vscode "esbenp.prettier-vscode"
 vscode "formulahendry.code-runner"
 vscode "github.vscode-pull-request-github"
-vscode "maattdd.gitless"
-vscode "mhutchie.git-graph"
 vscode "monish.regexsnippets"
 vscode "ritwickdey.liveserver"
-vscode "shd101wyy.markdown-preview-enhanced"
 vscode "streetsidesoftware.code-spell-checker"
 vscode "usernamehw.errorlens"
-vscode "wmaurer.change-case"
-vscode "yzhang.markdown-all-in-one"
 # Global npm packages
 npm "markdown-toc"
 npm "markdownlint-cli2"
