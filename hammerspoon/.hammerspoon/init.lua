@@ -12,19 +12,6 @@ hs.hotkey.bind({"cmd"}, "§", function()
   end
 end)
 
--- Focuses KeePassXC on open, and minimises KeePassXC when switching apps.
-local kpxc = "KeePassXC"
-
-kpxcFilter = hs.window.filter.new(false):setAppFilter(kpxc, {allowRoles = '*'})
-kpxcFilter:subscribe(hs.window.filter.windowVisible, function(win)
-  if not win:isStandard() then win:focus() end
-end)
-
-kpxcWatcher = hs.application.watcher.new(function(name, event, app)
-  if name == kpxc and event == hs.application.watcher.deactivated then
-    for _, win in ipairs(app:allWindows()) do
-      if win:isStandard() then win:minimize() end
-    end
-  end
-end)
-kpxcWatcher:start()
+-- When the browser plugin opens KeePassXC, focus it
+kpxc = hs.window.filter.new{KeePassXC = {allowRoles = '*', allowTitles = '^Unlock Database'}}
+  :subscribe(hs.window.filter.windowVisible, function(popup) popup:focus() end)
