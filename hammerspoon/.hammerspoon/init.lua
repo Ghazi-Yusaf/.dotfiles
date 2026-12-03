@@ -1,14 +1,14 @@
--- ⌘§ (Command + §): Hide/Unhide WezTerm
+-- ⌘§ (Command + §): Show/Toggle VSCode Terminal
 hs.hotkey.bind({"cmd"}, "§", function()
-  local wez = hs.application.find("WezTerm", true)
-  if not wez then
-    hs.application.launchOrFocus("WezTerm")
+  local vscode = hs.application.get("com.microsoft.VSCode")
+
+  if vscode and vscode:isFrontmost() then
+    -- VS Code is the frontmost app, so either show the terminal, or hide it if already open
+    hs.eventtap.keyStroke({"ctrl", "alt", "cmd"}, "y")
   else
-    if wez:isFrontmost() then
-      wez:hide()
-    else
-      wez:activate()
-    end
+    -- VSCode is not the frontmost app, so wait up to 5 seconds for VS Code to open and focus the terminal
+    hs.application.open("com.microsoft.VSCode", 5, true)
+    hs.eventtap.keyStroke({"ctrl", "alt", "cmd"}, "t")
   end
 end)
 
