@@ -43,6 +43,9 @@ config.default_cwd = wezterm.home_dir .. '/Developer'
 -- Never show the pop-up to confirm closing windows
 config.window_close_confirmation = 'NeverPrompt'
 
+-- Treat the Git branch icon as a word boundary so only the branch name is selected on highlight
+config.selection_word_boundary = ' \t\n{}[]()"\'`\u{e0a0}'
+
 -- Keybindings
 config.keys = {
   -- ⌘← (Command + Left): Send ^A (Ctrl+A) (Move to beginning of line)
